@@ -1,0 +1,7 @@
+digraph {
+  rankdir=LR;
+  node [shape=circle, fixedsize=true];
+  0 [shape="point"];
+  1 [shape="circle"];
+  0 -> 1 [arrowsize=0.7, label=""];
+}

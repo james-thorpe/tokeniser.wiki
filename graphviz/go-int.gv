@@ -1,0 +1,20 @@
+digraph {
+  rankdir=LR;
+  node [fixedsize=true];
+  0 [shape="doublecircle"];
+  1 [shape="circle"];
+  2 [shape="circle"];
+  3 [shape="circle"];
+  4 [shape="circle"];
+  5 [shape="doublecircle"];
+  0 -> 1 [arrowsize=0.7, label="0"];
+  0 -> 2 [arrowsize=0.7, label="1-9"];
+  1 -> 5 [arrowsize=0.7, label="δ"];
+  2 -> 3 [arrowsize=0.7, label="_"];
+  2 -> 4 [arrowsize=0.7, label="0-9"];
+  2 -> 5 [arrowsize=0.7, label="δ"];
+  3 -> 4 [arrowsize=0.7, label="0-9"];
+  4 -> 3 [arrowsize=0.7, label="_"];
+  4 -> 4 [arrowsize=0.7, label="0-9"];
+  4 -> 5 [arrowsize=0.7, label="δ"];
+}
