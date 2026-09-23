@@ -16,7 +16,7 @@ The equivalent grammar using Go functions is:
 ```go
 decimal := Alt('0', Seq(Range('1', '9'), ZeroOrMore(Optional('_'), Range('0', '9'))))
 ```
-Compiling the grammar results a state machine as follows:
+Compiling the grammar results in a state machine as follows:
 
 ![Decimal State Machine](images/go-int.svg)
 

@@ -12,7 +12,10 @@ func Run(compiler Compiler, reader io.RuneReader) (err error) {
     // run state machine
     pos := 0
     r, _, rerr := reader.ReadRune()
-    for rerr == nil {
+    for r != -1 {
+        if rerr == io.EOF {
+            r = rune(-1)
+        }
         pos++
         // for each running state ...
         for _, state := range running {
@@ -22,9 +25,19 @@ func Run(compiler Compiler, reader io.RuneReader) (err error) {
                 // otherwise if NextState matches input add to pending
                 if nextState.pos != pos && nextState.match(r) {
                     nextState.pos = pos
+                    // if nextState == end then we must also be at the end of the input (r == -1)
+                    // so we are all done.
+                    if nextState == end {
+                        return nil
+                    }
+                    // add nextState to pending so it becomes a running state for the next rune
                     pending = append(pending, nextState)
                 }
             }
+        }
+        // if r == -1 then we are at the end of the file but not the end of the grammar
+        if r == -1 {
+            return ErrUnexpectedEOI
         }
         // no valid pending states ... so exit with error
         if len(pending) == 0 {
@@ -34,16 +47,6 @@ func Run(compiler Compiler, reader io.RuneReader) (err error) {
         running, pending = pending, running
         pending = pending[:0]
         r, _, rerr = reader.ReadRune() // get next rune
-    }
-    // if we are at the end of the reader input then check to see if we are also at the
-    // end of the grammar. ie a running state has a transition to end
-    if rerr == io.EOF {
-        for _, state := range running {
-            if slices.Contains(state.nextStates, end) {
-                return nil
-            }
-        }
-        return ErrUnexpectedEOI
     }
     // otherwise return the reader error
     return rerr

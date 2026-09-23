@@ -193,7 +193,7 @@ syntax tree defined by the grammar. This can be seen in the id values associated
 
 ### Optional Operator
 
-`Optional` operator returns a `Compiler` which create an optional fragment. 
+`Optional` operator returns a `Compiler` which creates an optional fragment. 
 This is equivalent to the regex operator '`?`'.  If we take our `Seq` above and 
 make 'b' optional we get the following:
 
