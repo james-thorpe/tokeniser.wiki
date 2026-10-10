@@ -1,0 +1,51 @@
+<svg width="217pt" height="136pt" viewBox="0.00 0.00 217.00 136.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 132)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-132 213.21,-132 213.21,4 -4,4"/>
+<g id="clust1" class="cluster">
+<title>cluster_1</title>
+<polygon fill="none" stroke="blue" points="78.21,-8 78.21,-120 130.21,-120 130.21,-8 78.21,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="104.21" y="-103.4" font-family="Times,serif" font-size="14.00" fill="blue">token</text>
+</g>
+<!-- 0 -->
+<g id="node1" class="node">
+<title>0</title>
+<ellipse fill="none" stroke="black" cx="22" cy="-34" rx="18" ry="18"/>
+<ellipse fill="none" stroke="black" cx="22" cy="-34" rx="22" ry="22"/>
+<text xml:space="preserve" text-anchor="middle" x="22" y="-29.8" font-family="Times,serif" font-size="14.00">0</text>
+</g>
+<!-- 1 -->
+<g id="node3" class="node">
+<title>1</title>
+<ellipse fill="none" stroke="black" cx="104.21" cy="-34" rx="18" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="104.21" y="-29.8" font-family="Times,serif" font-size="14.00">1</text>
+</g>
+<!-- 0&#45;&gt;1 -->
+<g id="edge1" class="edge">
+<title>0-&gt;1</title>
+<path fill="none" stroke="red" d="M44.5,-34C54.57,-34 66.67,-34 77.25,-34"/>
+<polygon fill="red" stroke="red" points="77.2,-36.45 84.2,-34 77.2,-31.55 77.2,-36.45"/>
+<text xml:space="preserve" text-anchor="middle" x="65.11" y="-38.2" font-family="Times,serif" font-size="14.00">a</text>
+</g>
+<!-- 2 -->
+<g id="node2" class="node">
+<title>2</title>
+<ellipse fill="none" stroke="black" cx="187.21" cy="-34" rx="18" ry="18"/>
+<ellipse fill="none" stroke="black" cx="187.21" cy="-34" rx="22" ry="22"/>
+<text xml:space="preserve" text-anchor="middle" x="187.21" y="-29.8" font-family="Times,serif" font-size="14.00">2</text>
+</g>
+<!-- 1&#45;&gt;2 -->
+<g id="edge3" class="edge">
+<title>1-&gt;2</title>
+<path fill="none" stroke="red" d="M122.39,-34C132.24,-34 144.87,-34 156.29,-34"/>
+<polygon fill="red" stroke="red" points="156.21,-36.45 163.21,-34 156.21,-31.55 156.21,-36.45"/>
+<text xml:space="preserve" text-anchor="middle" x="143.71" y="-38.2" font-family="Times,serif" font-size="14.00">δ</text>
+</g>
+<!-- 1&#45;&gt;1 -->
+<g id="edge2" class="edge">
+<title>1-&gt;1</title>
+<path fill="none" stroke="red" d="M97.28,-51.04C95.87,-60.86 98.18,-70 104.21,-70 108.46,-70 110.86,-65.48 111.42,-59.38"/>
+<polygon fill="red" stroke="red" points="113.87,-59.47 111.19,-52.55 108.98,-59.63 113.87,-59.47"/>
+<text xml:space="preserve" text-anchor="middle" x="104.21" y="-74.2" font-family="Times,serif" font-size="14.00">a</text>
+</g>
+</g>
+</svg>

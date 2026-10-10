@@ -4,19 +4,13 @@
 The state machine is run by the `Run` function below.
 
 ```go
-func Run(compiler Compiler, reader io.RuneReader) (err error) {
+func Run(compiler Compiler, input []rune) (err error) {
     start, end, _ := compile(compiler)
+    input = append(input, rune(-1))  // Add terminal to input. Don't do this in production. Inefficient!
     running := make(States, 0, 8)    // states that are being matched against the current rune
     pending := make(States, 0, 8)    // states that will be matched against the next rune
     running = append(running, start) // set start state
-    // run state machine
-    pos := 0
-    r, _, rerr := reader.ReadRune()
-    for r != -1 {
-        if rerr == io.EOF {
-            r = rune(-1)
-        }
-        pos++
+    for pos, r := range input {
         // for each running state ...
         for _, state := range running {
             // transition to nextState if possible
@@ -46,10 +40,8 @@ func Run(compiler Compiler, reader io.RuneReader) (err error) {
         // swap running and pending states and clear the pending state for next iteration
         running, pending = pending, running
         pending = pending[:0]
-        r, _, rerr = reader.ReadRune() // get next rune
     }
-    // otherwise return the reader error
-    return rerr
+    return nil
 }
 ```
 The `Run`function is short and well commented, but in summary:
